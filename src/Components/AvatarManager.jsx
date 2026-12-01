@@ -78,8 +78,8 @@ export default function AvatarManager() {
                             <div
                                 className="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold fs-3"
                                 style={{
-                                    width: "64px",
-                                    height: "64px",
+                                    width: "72px",
+                                    height: "72px",
                                     backgroundColor: avatarColor,
                                     cursor: "pointer",
                                     border: selectedAvatar?.id === avatar.id

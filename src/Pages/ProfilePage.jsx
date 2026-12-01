@@ -51,15 +51,15 @@ export default function ProfilePage() {
                                     onClick={() => setDisplayChangeAvatarColor(true)}
 
                                     style={{
-                                        width: "80px",
-                                        height: "80px",
+                                        width: "96px",
+                                        height: "96px",
                                         backgroundColor: avatarColor,
                                     }}
                                 >{avatar ? (
 
                                     <img className="" src={`${avatar.imgUrl}`} alt="" style={{
-                                        width: "64px",
-                                        height: "64px",
+                                        width: "80px",
+                                        height: "80px",
                                     }} />
 
                                 ) : (`${name?.charAt(0).toUpperCase()}${surname?.charAt(0).toUpperCase()}`)}
