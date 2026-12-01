@@ -1,0 +1,142 @@
+@import url('bootstrap');
+@import url('bootstrap-icons');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap');
+
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  caret-color: transparent;
+  user-select: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  caret-color: auto;
+  user-select: text;
+}
+
+.bg-white {
+  background-color: white !important;
+}
+
+.radius-6 {
+  border-radius: 6px !important;
+}
+
+.vh-30 {
+  height: 30vh;
+}
+
+.max-w-450 {
+  max-width: 450px;
+}
+
+.cursor-pointer {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cursor-pointer:hover {
+  cursor: pointer;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.copertina {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+.monthBookImg {
+  width: 100%;
+  height: 450px;
+  object-fit: contain;
+}
+
+.book-card {
+  max-width: 1000px;
+  overflow: hidden;
+  max-height: 90vh;
+
+}
+
+.book-card-content {
+  max-height: calc(90vh - 20px);
+  overflow-y: auto;
+  padding-top: 5px;
+  padding-bottom: 5px;
+
+  scrollbar-width: none;
+
+}
+
+.book-card-content::-webkit-scrollbar {
+  display: none;
+}
+
+
+.libreries-card {
+  height: 155px;
+  overflow-y: auto;
+}
+
+.libreries-home-card {
+  height: 120px;
+  overflow-y: auto;
+}
+
+.month-card {
+  height: 350px;
+  display: flex;
+  flex-direction: column;
+}
+
+.review-scroll {
+  max-height: 350px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.review-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.home-form {
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1050;
+  padding: 20px;
+
+}
+
+.bg-modal {
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1050;
+  padding: 20px;
+}
+
+@media (max-width: 991px) {
+  .book-card {
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+
+  .book-card-content {
+    max-height: calc(100vh - 60px);
+  }
+
+  .review-scroll {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
