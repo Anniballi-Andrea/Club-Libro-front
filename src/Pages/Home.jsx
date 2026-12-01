@@ -188,7 +188,7 @@ export default function Home() {
 
                 <div className="row bg-light radius-6 p-3 justify-content-center">
                     <div className="col-12 mb-3"><h3 className="text-center">Libro del mese</h3></div>
-                    <div className="col-10 pt-4 pb-4 mt-3 text-center border border-danger radius-6 ">
+                    <div className="col-10 pt-4 pb-4 mt-3 mb-3 text-center border border-danger radius-6 ">
                         <h4>Il libro del mese è in fase di votazione.</h4>
                         <h4>Controllate il sondaggio su whatsapp</h4>
                     </div>
