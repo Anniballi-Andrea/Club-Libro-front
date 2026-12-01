@@ -112,8 +112,8 @@ export default function Header() {
                                         {avatar ? (
 
                                             <img className="" src={`${avatar.imgUrl}`} alt="" style={{
-                                                width: "24px",
-                                                height: "24px",
+                                                width: "30px",
+                                                height: "30px",
                                             }} />
 
                                         ) : (`${name?.charAt(0).toUpperCase()}${surname?.charAt(0).toUpperCase()}`)}
