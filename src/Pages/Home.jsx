@@ -190,7 +190,7 @@ export default function Home() {
                     <div className="col-12 mb-3"><h3 className="text-center">Libro del mese</h3></div>
                     <div className="col-10 pt-4 pb-4 mt-3 text-center border border-danger radius-6 ">
                         <h4>Il libro del mese è in fase di votazione.</h4>
-                        <h4>Controllate il sondaggio su watsapp</h4>
+                        <h4>Controllate il sondaggio su whatsapp</h4>
                     </div>
                 </div>
             )}
