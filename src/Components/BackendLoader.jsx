@@ -213,7 +213,7 @@ export default function BackendLoader({ children }) {
                 <div className="create-page text-center w-50 h-50 p-4 mt-5 bg-light rounded-4">
 
                     <h1>
-                        Aedaria
+                        Club Del Libro
                     </h1>
 
                     <p>

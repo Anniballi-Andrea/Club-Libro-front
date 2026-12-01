@@ -72,14 +72,14 @@ export default function AvatarManager() {
                 <div className="row">
 
                     {avatars && avatars.map((avatar) => (
-                        <div key={avatar.id} className="col-4 col-md-3 col-lg-2 ">
+                        <div key={avatar.id} className="col-4 col-md-3 mt-1 mb-1">
 
 
                             <div
                                 className="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold fs-3"
                                 style={{
-                                    width: "60px",
-                                    height: "60px",
+                                    width: "64px",
+                                    height: "64px",
                                     backgroundColor: avatarColor,
                                     cursor: "pointer",
                                     border: selectedAvatar?.id === avatar.id
@@ -89,14 +89,14 @@ export default function AvatarManager() {
                                 onClick={() => setSelectedAvatar(avatar)}
                             >
                                 <img className="" src={`${avatar.imgUrl}`} alt="" style={{
-                                    width: "45px",
-                                    height: "45px",
+                                    width: "56px",
+                                    height: "56px",
                                 }} />
                             </div>
 
                         </div>
                     ))}
-                    <div className="text-end">
+                    <div className="text-end mt-2">
                         <button type="button"
                             className="btn btn-sm btn-primary"
                             disabled={!selectedAvatar}
