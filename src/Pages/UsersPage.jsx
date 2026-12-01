@@ -77,8 +77,8 @@ export default function UsersPage() {
                         }
                         <div className="col-12 test-start">
                             <h3>Lista utenti</h3>
-                            <div className="mt-2 row  justify-content-between">
-                                <div className="col-12">
+                            <div className="mt-2 row ">
+                                <div className="col-12 border-bottom mb-3">
                                     <div className="w-25 mb-3">
                                         <input
                                             type="text"
@@ -113,12 +113,18 @@ export default function UsersPage() {
                                                         Ruolo: {user.role === "ADMIN" ? (<>Admin</>) : (<>Utente</>)}
 
                                                     </div>
-
-                                                    <button
-                                                        className="btn btn-sm btn-secondary"
+                                                    {user.role === "ADMIN" ? (
+                                                        <button
+                                                            className="btn btn-sm btn-danger"
+                                                            onClick={() => changeRole(user.id)}>
+                                                            Declassa
+                                                        </button>
+                                                    ) : <button
+                                                        className="btn btn-sm btn-success"
                                                         onClick={() => changeRole(user.id)}>
-                                                        {user.role === "ADMIN" ? (<>Declassa</>) : (<>Promuovi</>)}
-                                                    </button>
+                                                        Promuovi
+                                                    </button>}
+
 
                                                 </div>
                                             </div>
