@@ -157,7 +157,7 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
                                     <h5>Recensioni:</h5>
                                 </div>
 
-                                <div className="border ps-3 pe-3 pb-3 review-scroll rounded-4">
+                                <div className="border ps-3 pe-3 pb-3 review-scroll mb-4 rounded-4">
                                     {userReview && (
                                         <div className="mt-2 mb-3">
                                             <h5>{userReview.user.name} {userReview.user.surname}</h5>

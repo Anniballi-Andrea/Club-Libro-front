@@ -10,7 +10,7 @@ export default function DefaultLayout() {
         <>
             <Header />
 
-            <main className="bg-dark pt-3 pb-3 min-vh-100">
+            <main className="bg-dark pt-3 pb-3 min-vh-100" >
                 <BackendLoader>
                     <Outlet />
                 </BackendLoader>

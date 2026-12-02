@@ -2,6 +2,7 @@ import { useState } from "react"
 import api from "../api/axiosConfig"
 import { useNavigate, useParams } from "react-router-dom"
 import { useEffect } from "react"
+import Loading from "../Components/Loading"
 
 export default function CreateBook() {
 
@@ -16,6 +17,7 @@ export default function CreateBook() {
     const [genre, setGenre] = useState("")
     const [synopsis, setSynopsis] = useState("")
     const [image, setImage] = useState(null)
+    const [loading, setLoading] = useState(false)
 
     const isUpdate = Boolean(id)
 
@@ -23,7 +25,7 @@ export default function CreateBook() {
         if (!isUpdate) {
             return
         }
-
+        setLoading(true)
         api
             .get(`${API_URL}/${id}`)
             .then((res) => {
@@ -37,11 +39,15 @@ export default function CreateBook() {
             .catch((err) => {
                 console.error(err)
             })
+            .finally(() => {
+                setLoading(false)
+            })
     }, [id, isUpdate])
 
 
     function create(e) {
         e.preventDefault();
+        setLoading(true)
         const item = {
             title: title,
             author: author,
@@ -73,6 +79,10 @@ export default function CreateBook() {
                 .catch((err) => {
                     console.error(err)
                 })
+                .finally(() => {
+
+                    setLoading(false)
+                })
         } else {
             api
                 .post(`${API_URL}/create`, formData)
@@ -82,12 +92,15 @@ export default function CreateBook() {
                     setGenre("")
                     setSynopsis("")
                     setImage(null)
-                    navigate("/lsta-libri")
-
+                    navigate("/lista-libri")
                 })
 
                 .catch((err) => {
                     console.error(err)
+                })
+                .finally(() => {
+
+                    setLoading(false)
                 })
         }
     }
@@ -213,5 +226,6 @@ export default function CreateBook() {
             </div>
 
         </div>
+        {loading && (<Loading />)}
     </>)
 }
