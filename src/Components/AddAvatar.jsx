@@ -1,7 +1,7 @@
 import { useState } from "react"
 import api from "../api/axiosConfig"
 
-export default function AddAvatar({ setDisplay }) {
+export default function AddAvatar({ setDisplay, reload }) {
 
     const [avatarName, setAvatarName] = useState("")
     const [image, setImage] = useState(null)
@@ -27,6 +27,7 @@ export default function AddAvatar({ setDisplay }) {
                 setAvatarName("")
                 setImage(null)
                 setDisplay(false)
+                reload()
             })
             .catch((err) => {
                 console.error("Errore durante la creazione dell'avatar:", err)

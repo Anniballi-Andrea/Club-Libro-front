@@ -26,8 +26,6 @@ export default function AvatarManager() {
     }
 
     function changeAvatar() {
-        console.log("inizio cambio avatar")
-        console.log("avatar selezionato:", selectedAvatar)
 
 
 
@@ -38,10 +36,10 @@ export default function AvatarManager() {
                 }
             )
             .then((res) => {
-                console.log("risposta cambio avatar:", res.data)
+
                 setSelectedAvatar(null)
                 setAvatar(res.data.avatar)
-                console.log("siamo nel then")
+
 
             })
             .catch((err) => {
@@ -113,7 +111,7 @@ export default function AvatarManager() {
             </div>
 
             {displayUpload && (
-                <AddAvatar setDisplay={setDisplayUpload} />
+                <AddAvatar setDisplay={setDisplayUpload} reload={fatchAvatars} />
             )}
         </>
     )
