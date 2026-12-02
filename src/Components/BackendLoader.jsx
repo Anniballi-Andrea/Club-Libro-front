@@ -175,21 +175,21 @@ export default function BackendLoader({ children }) {
 
             <div className="d-flex justify-content-center mt-5 bg-dark min-vh-100">
 
-                <div className=" text-center w-50 h-50 p-4 mt-5 bg-light rounded-4">
+                <div className=" text-center w-50 h-50 p-4 mt-5 bg-light rounded-4 loader-responsive">
 
-                    <h1>
+                    <h1 className="text-bold-smart">
                         Club Del Libro
                     </h1>
 
-                    <h2>
+                    <h2 className="text-bold-smart">
                         Non sono riuscito a contattare il server
                     </h2>
 
-                    <p>
+                    <p className="text-smart">
                         Non è arrivata una risposta entro il tempo previsto.
                     </p>
 
-                    <p>
+                    <p className="text-smart fw-bold">
                         Riprova più tardi.
                     </p>
 
@@ -210,29 +210,29 @@ export default function BackendLoader({ children }) {
 
             <div className="d-flex justify-content-center mt-5 bg-dark min-vh-100">
 
-                <div className="create-page text-center w-50 h-50 p-4 mt-5 bg-light rounded-4">
+                <div className=" text-center w-50 h-50 p-4 mt-5 bg-light rounded-4 loader-responsive">
 
-                    <h1>
+                    <h1 className="text-bold-smart">
                         Club Del Libro
                     </h1>
 
-                    <p>
+                    <p className="text-smart">
                         Sto contattando il server...
                     </p>
 
-                    <p>
+                    <p className="text-smart">
                         Tempo rimanente:
                     </p>
 
-                    <h2>
+                    <h2 className="text-bold-smart">
                         {formattedTime}
                     </h2>
 
-                    <p>
+                    <p className="text-smart">
                         Tentativo {attempt} di 2
                     </p>
 
-                    <p> Purtroppo, il piano gratuito prevede alcuni tempi di attesa quando il sito non viene visitato per un certo periodo. Vi chiedo quindi un po' di pazienza durante il caricamento iniziale. Grazie!</p>
+                    <p className="text-smart"> Purtroppo, il piano gratuito prevede alcuni tempi di attesa quando il sito non viene visitato per un certo periodo. Vi chiedo quindi un po' di pazienza durante il caricamento iniziale. Grazie!</p>
 
                     <div
                         className="spinner-border"
