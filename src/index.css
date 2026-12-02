@@ -125,6 +125,21 @@ textarea,
   padding: 20px;
 }
 
+.avatar-selection-out {
+  width: 72px;
+  height: 72px;
+  cursor: pointer;
+}
+
+.avatar-selection-in {
+  width: 56px;
+  height: 56px;
+}
+
+.stars {
+  font-size: 32px;
+}
+
 @media (max-width: 991px) {
   .book-card {
     max-height: calc(100vh - 40px);
@@ -138,5 +153,64 @@ textarea,
   .review-scroll {
     max-height: none;
     overflow-y: visible;
+  }
+
+  .avatar-selection-out {
+    width: 72px;
+    height: 72px;
+  }
+
+  .avatar-selection-in {
+    width: 56px;
+    height: 56px;
+  }
+
+  .text-bold-smart {
+    font-size: 20px !important;
+  }
+
+  .text-smart {
+    font-size: 16px !important;
+  }
+
+  .stars {
+    font-size: 28px;
+  }
+
+  @media (max-width: 320px) {
+    .stars {
+      font-size: 24px;
+    }
+
+    .text-bold-smart {
+      font-size: 18px !important;
+    }
+
+    .text-smart {
+      font-size: 12px !important;
+    }
+
+    .avatar-selection-out {
+      width: 56px;
+      height: 56px;
+    }
+
+    .avatar-selection-in {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  @media (max-width: 260px) {
+    .avatar-selection-out {
+      width: 48px;
+      height: 48px;
+    }
+
+    .avatar-selection-in {
+      width: 40px;
+      height: 40px;
+    }
+
   }
 }

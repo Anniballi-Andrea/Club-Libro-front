@@ -31,7 +31,7 @@ export default function MyLastReview() {
 
                 {lastReviews && lastReviews.map((rev) => (
                     <div className="col-12">
-                        <div><h5>{rev.bookTitle}</h5></div>
+                        <div><h5 className="text-bold-smart">{rev.bookTitle}</h5></div>
                         <VoteStars vote={rev.rating} />
                     </div>
                 ))}

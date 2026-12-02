@@ -6,7 +6,7 @@ import { useEffect } from "react"
 
 export default function AvatarManager() {
 
-    const { isAdmin, avatarColor, setAvatar } = useAuth()
+    const { isAdmin, avatarColor, setAvatar, name, surname } = useAuth()
     const API_URL = `${import.meta.env.VITE_API_URL}`
 
     const [displayUpload, setDisplayUpload] = useState(false)
@@ -29,15 +29,12 @@ export default function AvatarManager() {
         console.log("inizio cambio avatar")
         console.log("avatar selezionato:", selectedAvatar)
 
-        if (!selectedAvatar) {
-            console.log("nessun avatar selezionato")
-            return
-        }
+
 
         api
             .put(`${API_URL}/auth/avatar`,
                 {
-                    avatarId: selectedAvatar.id
+                    avatarId: selectedAvatar ? selectedAvatar.id : null
                 }
             )
             .then((res) => {
@@ -60,48 +57,56 @@ export default function AvatarManager() {
         <>{
             isAdmin ? (
                 <div className="col-12 d-flex justify-content-between align-items-center">
-                    <span className="fw-bold fs-4">Avatar</span>
-                    <button className="btn btn-sm btn-success" onClick={() => setDisplayUpload(true)}>Aggiungi</button>
+                    <span className="fw-bold fs-4 text-bold-smart">Avatar</span>
+                    <button className="btn btn-sm btn-success text-smart" onClick={() => setDisplayUpload(true)}>Aggiungi</button>
                 </div>
             ) : (<div className="col-12 d-flex justify-content-start align-items-center">
-                <span className="fw-bold fs-4">Avatar</span>
+                <span className="fw-bold fs-4 text-bold-smart">Avatar</span>
 
             </div>)
         }
             <div className="col-12">
                 <div className="row">
+                    <div className="col-4 col-md-3 mt-1 mb-1">
+                        <div
+                            className="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold fs-3 avatar-selection-out"
+                            style={{
+                                backgroundColor: avatarColor,
+                                border: selectedAvatar === null
+                                    ? "3px solid black"
+                                    : "3px solid transparent"
+                            }}
+                            onClick={() => setSelectedAvatar(null)}
+                        >
+                            <span className="text-bold-smart">{name?.charAt(0).toUpperCase()}</span><span className="text-bold-smart">{surname?.charAt(0).toUpperCase()}</span>
+                        </div>
+                    </div>
 
                     {avatars && avatars.map((avatar) => (
                         <div key={avatar.id} className="col-4 col-md-3 mt-1 mb-1">
 
 
                             <div
-                                className="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold fs-3"
+                                className="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold fs-3 avatar-selection-out"
                                 style={{
-                                    width: "72px",
-                                    height: "72px",
                                     backgroundColor: avatarColor,
-                                    cursor: "pointer",
                                     border: selectedAvatar?.id === avatar.id
                                         ? "3px solid black"
                                         : "3px solid transparent"
                                 }}
                                 onClick={() => setSelectedAvatar(avatar)}
                             >
-                                <img className="" src={`${avatar.imgUrl}`} alt="" style={{
-                                    width: "56px",
-                                    height: "56px",
-                                }} />
+                                <img className="avatar-selection-in" src={`${avatar.imgUrl}`} alt="" />
                             </div>
 
                         </div>
                     ))}
                     <div className="text-end mt-2">
                         <button type="button"
-                            className="btn btn-sm btn-primary"
-                            disabled={!selectedAvatar}
+                            className="btn btn-sm btn-primary text-smart"
                             onClick={changeAvatar}>
-                            Cambia avatar</button>
+                            Cambia
+                        </button>
                     </div>
 
                 </div>

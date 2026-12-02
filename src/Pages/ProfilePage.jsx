@@ -93,7 +93,7 @@ export default function ProfilePage() {
                         <div className="card shadow-sm mb-2">
 
                             <div className="card-header bg-transparent py-3">
-                                <h4 className="mb-0">
+                                <h4 className="mb-0 text-bold-smart">
                                     Informazioni account
                                 </h4>
                             </div>
@@ -103,22 +103,22 @@ export default function ProfilePage() {
                                 <div className="row g-2 justify-content-between">
                                     <div className="col-6 border-top border-start border-bottom p-2">
 
-                                        <div className="text-muted small mb-1">
+                                        <div className="text-muted small mb-1 text-smart">
                                             Nome
                                         </div>
 
-                                        <div className="fw-semibold">
+                                        <div className="fw-semibold text-smart">
                                             {name || "-"}
                                         </div>
 
                                     </div>
                                     <div className="col-6 border p-2">
 
-                                        <div className="text-muted small mb-1">
+                                        <div className="text-muted small mb-1 text-smart">
                                             Cognome
                                         </div>
 
-                                        <div className="fw-semibold">
+                                        <div className="fw-semibold text-smart">
                                             {surname || "-"}
                                         </div>
 
@@ -126,11 +126,11 @@ export default function ProfilePage() {
 
                                     <div className="col-6 border-top border-start border-bottom p-2">
 
-                                        <div className="text-muted small mb-1">
+                                        <div className="text-muted small mb-1 text-smart">
                                             Username
                                         </div>
 
-                                        <div className="fw-semibold">
+                                        <div className="fw-semibold text-smart">
                                             {username || "-"}
                                         </div>
 
@@ -139,15 +139,15 @@ export default function ProfilePage() {
 
                                     <div className="col-6 border p-2">
 
-                                        <div className="text-muted small mb-1">
+                                        <div className="text-muted small mb-1 text-smart">
                                             Ruolo
                                         </div>
 
                                         <span
                                             className={
                                                 role === "ADMIN"
-                                                    ? "badge text-bg-warning"
-                                                    : "badge text-bg-secondary"
+                                                    ? "badge text-bg-warning text-smart"
+                                                    : "badge text-bg-secondary text-smart"
                                             }
                                         >
                                             {role || "-"}
@@ -158,7 +158,7 @@ export default function ProfilePage() {
                                     <div className="col-12 text-center">
 
                                         <button
-                                            className="btn btn-sm btn-warning cursor-pointer"
+                                            className="btn btn-sm btn-warning cursor-pointer text-smart"
                                             onClick={() => setChangePsw(true)}>
                                             cambia pasword
                                         </button>
@@ -186,7 +186,7 @@ export default function ProfilePage() {
                         <div className="card shadow-sm mb-2">
 
                             <div className="card-header bg-transparent py-3">
-                                <h4 className="mb-0">
+                                <h4 className="mb-0 text-bold-smart">
                                     Gestione account
                                 </h4>
                             </div>
@@ -199,11 +199,11 @@ export default function ProfilePage() {
 
                                     <div>
 
-                                        <h5 className="mb-1">
+                                        <h5 className="mb-1 text-bold-smart">
                                             Logout
                                         </h5>
 
-                                        <p className="mb-0 text-muted">
+                                        <p className="mb-0 text-muted text-smart">
                                             Esci dal tuo account.
                                         </p>
 
@@ -211,7 +211,7 @@ export default function ProfilePage() {
 
                                     <button
                                         type="button"
-                                        className="btn btn-secondary"
+                                        className="btn btn-secondary text-smart"
                                         onClick={logout}
                                     >
                                         Logout
@@ -229,11 +229,11 @@ export default function ProfilePage() {
                                     >
                                         <div>
 
-                                            <h5 className="mb-1 text-danger">
+                                            <h5 className="mb-1 text-danger text-bold-smart">
                                                 Elimina account
                                             </h5>
 
-                                            <p className="mb-0 text-muted">
+                                            <p className="mb-0 text-muted text-smart">
                                                 L'eliminazione dell'account è permanente
                                                 e non può essere annullata.
                                             </p>
@@ -242,7 +242,7 @@ export default function ProfilePage() {
 
                                         <button
                                             type="button"
-                                            className="btn btn-outline-danger"
+                                            className="btn btn-outline-danger text-smart"
                                             onClick={() => setDisplayDelete(true)}
                                         >
                                             Elimina account
