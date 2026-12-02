@@ -66,7 +66,7 @@ export default function AvatarManager() {
             </div>)
         }
             <div className="col-12">
-                <div className="row">
+                <div className="row avatar-list">
                     <div className="col-4 col-md-3 mt-1 mb-1">
                         <div
                             className="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold fs-3 avatar-selection-out"

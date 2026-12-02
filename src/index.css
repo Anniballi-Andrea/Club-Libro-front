@@ -140,6 +140,34 @@ textarea,
   font-size: 32px;
 }
 
+.avatar-list {
+  height: 165px;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.avatar-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.avatar-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.avatar-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+}
+
+.avatar-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+
+
+
 @media (max-width: 991px) {
   .book-card {
     max-height: calc(100vh - 40px);
@@ -181,7 +209,13 @@ textarea,
     width: 510px !important;
 
   }
+
+  .avatar-list {
+    height: 240px;
+  }
 }
+
+
 
 @media (max-width: 464px) {
   .loader-responsive {
