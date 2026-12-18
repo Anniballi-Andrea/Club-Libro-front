@@ -208,13 +208,13 @@ export default function BackendLoader({ children }) {
 
         return (
 
-            <div className="d-flex justify-content-center mt-5 bg-dark min-vh-100">
+            <div className="d-flex justify-content-center mt-5 bg-dark min-vh-100 text">
 
-                <div className=" text-center w-50 h-50 p-4 mt-5 bg-light rounded-4 loader-responsive">
+                <div className=" text-center w-50 h-50 p-4 mt-5 bg-light rounded-4 loader-responsive fs-5">
 
-                    <h1 className="text-bold-smart">
+                    <span className="fw-bold fs-1 text-bold-smart">
                         Club Del Libro
-                    </h1>
+                    </span>
 
                     <p className="text-smart">
                         Sto contattando il server...
@@ -224,9 +224,9 @@ export default function BackendLoader({ children }) {
                         Tempo rimanente:
                     </p>
 
-                    <h2 className="text-bold-smart">
+                    <span className="fw-bold fs-2">
                         {formattedTime}
-                    </h2>
+                    </span>
 
                     <p className="text-smart">
                         Tentativo {attempt} di 2
