@@ -86,8 +86,8 @@ export default function Libreries() {
         <div className="container ">
             <div className={`row bg-light radius-6 p-4 mt-4 ${selectedBook ? "opacity-50" : ""}`}>
                 <div className="col-12 d-flex justify-content-between bg-light radius-6 p-4 ">
-                    <div >
-                        <h1>Lista libri</h1>
+                    <div className="title fs-1">
+                        <span>Lista libri</span>
                     </div>
 
 
@@ -130,8 +130,8 @@ export default function Libreries() {
                             <div className="card-header">
                                 <img className="copertina" src={`${book.imgUrl}`} alt="" />
                             </div>
-                            <div className="card-body libreries-card">
-                                <div className="fw-bold mb-2">
+                            <div className="card-body libreries-card text">
+                                <div className="fw-bold mb-2 fs-4">
                                     {book.title}
                                 </div>
                                 <div>

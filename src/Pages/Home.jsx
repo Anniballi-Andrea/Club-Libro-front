@@ -94,21 +94,21 @@ export default function Home() {
 
             {monthBook ? (
                 <div className="row bg-light radius-6  p-3">
-                    <div className="col-12 mb-3"><h3 className="text-center">Libro del mese</h3></div>
+                    <div className="col-12 mb-3 text-center title fs-3"><span className="">Libro del mese</span></div>
                     <div className="col-12 col-md-6 pb-4">
                         <img className="monthBookImg" src={`${monthBook.imgUrl}`} alt="" />
                     </div>
                     <div className="col-12 col-md-6">
-                        <div className="card">
-                            <div className="card-header">
-                                <h3 className="text-center">{monthBook.title}</h3>
+                        <div className="card text">
+                            <div className="card-header text-center fs-3 fw-bold">
+                                <span >{monthBook.title}</span>
                             </div>
                             <div className="card-body month-card">
                                 <div className="flex-grow-1 overflow-auto">
-                                    <div className="mt-2"><span className="fw-bold">Autore:</span> {monthBook.author}</div>
-                                    <div className="mt-2"><span className="fw-bold">Genere:</span> {monthBook.genre}</div>
-                                    <div className="mt-2">
-                                        <span className="fw-bold">Trama: </span>
+                                    <div className="mt-2 fs-4 fw-bold text"> {monthBook.author}</div>
+                                    <div className="mt-2 fs-5">{monthBook.genre}</div>
+                                    <div className="mt-2 fs-5">
+                                        <span className="fs-4 fw-bold">Trama: </span><br />
                                         {monthBook.synopsis}
                                     </div>
                                 </div>
@@ -187,16 +187,16 @@ export default function Home() {
             ) : (
 
                 <div className="row bg-light radius-6 p-3 justify-content-center">
-                    <div className="col-12 mb-3"><h3 className="text-center">Libro del mese</h3></div>
-                    <div className="col-10 pt-4 pb-4 mt-3 mb-3 text-center border border-danger radius-6 ">
-                        <h4>Il libro del mese è in fase di votazione.</h4>
-                        <h4>Controllate il sondaggio su whatsapp</h4>
+                    <div className="col-12 mb-3"><h3 className="text-center title">Libro del mese</h3></div>
+                    <div className="col-10 pt-4 pb-4 mt-3 mb-3 text-center border border-danger radius-6 text">
+                        <h4 >Il libro del mese è in fase di votazione.</h4>
+                        <h4 >Controllate il sondaggio su whatsapp</h4>
                     </div>
                 </div>
             )}
 
             <div className="row p-3 mt-2 bg-light radius-6 mt-4">
-                <div className="col-12">
+                <div className="col-12 title">
                     <h3>I Libri più votati</h3>
                 </div>
                 {
@@ -204,7 +204,6 @@ export default function Home() {
                         <div key={el.id} className="col-12 col-md-6 col-lg-3 mt-2 "
 
                             onClick={() => {
-                                console.log("LIBRO SELEZIONATO:", el)
                                 setSelectedBook(el)
                             }}>
                             <div className="card">
@@ -212,10 +211,10 @@ export default function Home() {
                                     <img className="copertina" src={`${el.imgUrl}`} alt="" />
                                 </div>
                                 <div className="card-body libreries-home-card">
-                                    <div className="fw-bold mb-2">
+                                    <div className=" mb-2 title">
                                         {el.title}
                                     </div>
-                                    <div>
+                                    <div className="text">
                                         Di: {el.author}
                                     </div>
 
@@ -274,7 +273,7 @@ export default function Home() {
             )}
 
             {showModal && (
-                <RemoveWindows setStatus={setShowModal} text={"vuoi davvero rimuovere tutto?"} action={removeMonthBook} />
+                <RemoveWindows setStatus={setShowModal} text={"vuoi davvero rimuovere il libro del mese?"} action={removeMonthBook} />
             )}
         </div >
 

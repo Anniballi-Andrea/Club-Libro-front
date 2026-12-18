@@ -39,7 +39,7 @@ export default function ProfilePage() {
     }
 
     return (
-        <div className="container pt-3 pb-3 ">
+        <div className="container pt-3 pb-3 text fs-4">
             {isAuthenticated ? (
                 <div className="row bg-light radius-6  p-3">
                     <div className="col-12 test-start">
@@ -158,9 +158,9 @@ export default function ProfilePage() {
                                     <div className="col-12 text-center">
 
                                         <button
-                                            className="btn btn-sm btn-warning cursor-pointer text-smart"
+                                            className="btn btn-sm btn-warning cursor-pointer text-smart "
                                             onClick={() => setChangePsw(true)}>
-                                            cambia pasword
+                                            cambia password
                                         </button>
 
                                     </div>

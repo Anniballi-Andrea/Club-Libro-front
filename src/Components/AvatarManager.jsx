@@ -99,14 +99,15 @@ export default function AvatarManager() {
 
                         </div>
                     ))}
-                    <div className="text-end mt-2">
-                        <button type="button"
-                            className="btn btn-sm btn-primary text-smart"
-                            onClick={changeAvatar}>
-                            Cambia
-                        </button>
-                    </div>
 
+
+                </div>
+                <div className="text-end mt-2">
+                    <button type="button"
+                        className="btn btn-sm btn-primary text-smart"
+                        onClick={changeAvatar}>
+                        Cambia
+                    </button>
                 </div>
             </div>
 

@@ -2,6 +2,26 @@
 @import url('bootstrap-icons');
 @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap');
 
+@font-face {
+  font-family: "Baskervville";
+  src: url("./assets/fonts/Baskervville/Baskervville-VariableFont_wght.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Baskervville-italic";
+  src: url("./assets/fonts/Baskervville/Baskervville-Italic-VariableFont_wght.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Gloock";
+  src: url("./assets/fonts/Gloock/Gloock-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "jetBrainsMono";
+  src: url("./assets/fonts/JetBrainsMono/JetBrainsMono-VariableFont_wght.ttf") format("truetype");
+}
+
 
 html {
   scrollbar-width: none;
@@ -24,6 +44,32 @@ textarea,
 [contenteditable="true"] {
   caret-color: auto;
   user-select: text;
+}
+
+.text {
+  font-family: "Baskervville";
+}
+
+.title {
+  font-family: "Gloock", serif;
+}
+
+.code {
+  font-family: "jetBrainsMono", serif;
+}
+
+header {
+  .nav-item {
+    :hover {
+      font-weight: 500;
+    }
+  }
+
+  .active {
+    font-weight: 700;
+  }
+
+
 }
 
 .bg-white {
@@ -87,7 +133,7 @@ textarea,
 
 
 .libreries-card {
-  height: 155px;
+  height: 11rem;
   overflow-y: auto;
 }
 

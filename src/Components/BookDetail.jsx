@@ -5,6 +5,7 @@ import { useAuth } from "../context/AuthContext"
 import SelectionBookForm from "./SelectionBookForm"
 import api from "../api/axiosConfig"
 import { useEffect } from "react"
+import RemoveWindows from "./RemoveWindows"
 
 export default function BookDetail({ selectedBook, setSelectedBook, reload, topBook }) {
     const { isAdmin } = useAuth()
@@ -15,6 +16,10 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
 
     const [userReview, setUserReview] = useState(null)
     const [allReviews, setAllReviews] = useState([])
+
+    const [showDelete, setShowDelete] = useState(false)
+    const [revId, setRevId] = useState(null)
+    const [isMyReview, setIsMyReview] = useState(false)
 
     function fatchReviews() {
 
@@ -90,7 +95,7 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
                         />
                     </div>
                     <div className="col-12 mb-4">
-                        <div className="text-center">
+                        <div className="text-center title">
                             <h2>{selectedBook.title}</h2>
                         </div>
                     </div>
@@ -99,31 +104,37 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
                     </div>
                     <div className="col-12 col-lg-6 mt-2 ">
                         <div className="text-start ">
-                            <span className="fs-4 fw-bold">Autore: {selectedBook.author}</span>
+                            <span className="fs-4 fw-bold text">{selectedBook.author}</span>
                         </div>
                         <div>
-                            <span className="fs-4 fw-bold">Genere:</span> <span className="fs-4 ">{selectedBook.genre}</span>
+                            <span className="fs-5 text">{selectedBook.genre}</span>
                         </div>
                         <div>
                             <VoteStars vote={selectedBook.rating} />
                         </div>
-                        <div>
-                            <span className="fs-4 fw-bold">Sinossi:</span> <br />
+                        <div className="text">
+                            <span className="fs-4 fw-bold ">Trama:</span> <br />
                             {selectedBook.synopsis}
                         </div>
                         <div className={`mt-3 d-flex ${isAdmin ? ("justify-content-between") : ("jusify-content-end")}`}>
                             {isAdmin && !displayMontBook ? (
                                 <button
                                     className="btn btn-primary"
-                                    onClick={() => setDisplayMonthBook(true)}>Libro del mese</button>
+                                    onClick={() => {
+                                        setDisplayMonthBook(true)
+                                        setDisplayForm(false)
+                                    }}>Libro del mese</button>
                             ) : isAdmin && displayMontBook ? (<button
                                 className="btn btn-primary"
                                 onClick={() => setDisplayMonthBook(false)}>Chiudi</button>) : null}
                             {userReview === null && !displayForm && (
                                 <button
                                     className="btn btn-warning"
-                                    onClick={() => setDisplayForm(true)}
-                                >Vota il libro</button>
+                                    onClick={() => {
+                                        setDisplayForm(true)
+                                        setDisplayMonthBook(false)
+                                    }}
+                                >Vota </button>
 
                             )}
                             {displayForm && (
@@ -150,18 +161,18 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
                             reload={reload}
                             setSelBook={setSelectedBook}
                             topBook={topBook} />}
-                        {allReviews && !displayForm &&
+                        {allReviews && !displayForm && !displayMontBook &&
                             <>
 
-                                <div className="mt-3 mb-3">
+                                <div className="mt-3 mb-3 text">
                                     <h5>Recensioni:</h5>
                                 </div>
 
                                 <div className="border ps-3 pe-3 pb-3 review-scroll mb-4 rounded-4">
                                     {userReview && (
-                                        <div className="mt-2 mb-3">
-                                            <h5>{userReview.user.name} {userReview.user.surname}</h5>
-                                            <div>{userReview.review}</div>
+                                        <div className="mt-2 mb-3 text">
+                                            <span className="fs-5 fw-bold">{userReview.user.name} {userReview.user.surname}</span>
+                                            <div >{userReview.review}</div>
                                             <div className="d-flex justify-content-between align-items-center">
                                                 <div>
                                                     <VoteStars vote={userReview.rating} />
@@ -177,7 +188,11 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
                                                     <div className="ms-1 me-1">
                                                         <button
                                                             className="btn btn-sm btn-outline-danger"
-                                                            onClick={() => deleteReview(userReview.id, true)}>
+                                                            onClick={() => {
+                                                                setShowDelete(true)
+                                                                setRevId(userReview.id)
+                                                                setIsMyReview(true)
+                                                            }}>
                                                             <i className="bi bi-trash"></i>
                                                         </button>
                                                     </div>
@@ -188,8 +203,8 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
                                         </div>
                                     )}
                                     {allReviews.map((rev) => (
-                                        <div className="mt-2 mb-3" key={rev.id}>
-                                            <h5>{rev.user.name} {rev.user.surname}</h5>
+                                        <div className="mt-2 mb-3 text" key={rev.id}>
+                                            <span className="fs-5 fw-bold">{rev.user.name} {rev.user.surname}</span>
                                             <div>{rev.review}</div>
                                             <div className="d-flex justify-content-between align-items-center">
                                                 <VoteStars vote={rev.rating} />
@@ -197,7 +212,11 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
                                                     <div className="ms-1 me-1">
                                                         <button
                                                             className="btn btn-sm btn-outline-danger"
-                                                            onClick={() => deleteReview(rev.id, false)}>
+                                                            onClick={() => {
+                                                                setShowDelete(true)
+                                                                setRevId(rev.id)
+                                                                setIsMyReview(false)
+                                                            }}>
                                                             <i className="bi bi-trash"></i>
                                                         </button>
                                                     </div>
@@ -217,6 +236,10 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
 
             </div>
         </div>
+
+        {showDelete && (
+            <RemoveWindows setStatus={setShowDelete} text={"vuoi cancellare la recensione?"} action={() => deleteReview(revId, isMyReview)} />
+        )}
 
     </>)
 

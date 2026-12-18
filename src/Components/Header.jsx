@@ -16,9 +16,9 @@ export default function Header() {
     }
 
     return (
-        <header>
+        <header className="text fs-5">
             <nav className="navbar navbar-expand-lg bg-body-tertiary">
-                <div className="container-fluid">
+                <div className="container">
                     <span className=" font-fantasy fw-bold fs-4 me-3">
                         BooksClub
                     </span>
@@ -46,17 +46,16 @@ export default function Header() {
                             )}
                             {isAuthenticated && (
                                 <li className="nav-item d-lg-none">
-                                    <button
+                                    <NavLink
                                         type="button"
                                         className="nav-link "
-                                        onClick={() => {
-                                            closeMenu()
-                                            navigate("/profilo")
-                                        }
+                                        to={"/profilo"}
+                                        onClick={
+                                            closeMenu
                                         }
                                     >
                                         Profilo
-                                    </button>
+                                    </NavLink>
                                 </li>
                             )}
 
@@ -93,13 +92,13 @@ export default function Header() {
                         </ul>
                     </div>
 
-                    <div className="d-none d-lg-flex align-items-center ms-auto">
+                    <div className="d-none d-lg-flex align-items-center ms-auto ">
                         {isAuthenticated && (
                             <div className="me-2">
-                                <button
+                                <NavLink
                                     type="button"
-                                    className="nav-link fs-4 d-flex align-items-center gap-2 "
-                                    onClick={() => navigate("/profilo")}
+                                    className="nav-link  d-flex align-items-center gap-2  nav-item"
+                                    to={"/profilo"}
                                 >
                                     <span
                                         className="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold fs-6"
@@ -118,19 +117,19 @@ export default function Header() {
 
                                         ) : (`${name?.charAt(0).toUpperCase()}${surname?.charAt(0).toUpperCase()}`)}
                                     </span>
-                                    <span>Profilo</span>
-                                </button>
+                                    <span >Profilo</span>
+                                </NavLink>
                             </div>
                         )}
 
 
                         {isAuthenticated ? (
 
-                            <div className="d-none d-lg-flex align-items-center">
+                            <div className="d-none d-lg-flex align-items-center nav-item">
 
                                 <button
                                     type="button"
-                                    className="nav-link fs-4"
+                                    className="nav-link "
                                     onClick={logout}
                                 >
                                     Logout
@@ -141,7 +140,7 @@ export default function Header() {
                         ) : (
 
                             <NavLink
-                                className="nav-link  fs-4"
+                                className="nav-link nav-item "
                                 to="/login"
                             >
                                 Login
