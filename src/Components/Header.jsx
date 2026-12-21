@@ -97,7 +97,7 @@ export default function Header() {
                             <div className="me-2">
                                 <NavLink
                                     type="button"
-                                    className="nav-link  d-flex align-items-center gap-2  nav-item"
+                                    className="nav-link d-flex align-items-center gap-2 nav-item"
                                     to={"/profilo"}
                                 >
                                     <span

@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useAuth } from "../context/AuthContext"
 import api from "../api/axiosConfig"
 import { useEffect } from "react"
+import Pagination from "../Components/Pagination"
 
 export default function UsersPage() {
 
@@ -13,6 +14,7 @@ export default function UsersPage() {
     const [page, setPage] = useState(0)
     const [totalPages, setTotalPages] = useState(1)
     const [searchValue, setSearchValue] = useState("")
+    const [currentPage, setCurrentPage] = useState(0)
 
     function fetchUsers() {
         setErr("")
@@ -21,8 +23,8 @@ export default function UsersPage() {
             .get(`${API_URL}/getAll`,
                 {
                     params: {
-                        page: page,
-                        size: 24,
+                        page: currentPage,
+                        size: 20,
                         search: searchValue
                     }
                 }
@@ -41,7 +43,7 @@ export default function UsersPage() {
     }
 
     function searchUsers() {
-        setPage(0)
+        setCurrentPage(0)
         fetchUsers()
     }
 
@@ -59,7 +61,7 @@ export default function UsersPage() {
 
     useEffect(() => {
         fetchUsers()
-    }, [page])
+    }, [currentPage])
 
 
     return (
@@ -141,7 +143,7 @@ export default function UsersPage() {
                     </div>
                 )
             }
-
+            <Pagination currentPage={currentPage} totalPages={totalPages} setCurrentPage={setCurrentPage} />
         </div>
 
 

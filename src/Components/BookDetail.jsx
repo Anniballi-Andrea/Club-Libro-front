@@ -7,7 +7,7 @@ import api from "../api/axiosConfig"
 import { useEffect } from "react"
 import RemoveWindows from "./RemoveWindows"
 
-export default function BookDetail({ selectedBook, setSelectedBook, reload, topBook }) {
+export default function BookDetail({ selectedBook, setSelectedBook, reload, topBook, oldBook }) {
     const { isAdmin } = useAuth()
     const API_URL = `${import.meta.env.VITE_API_URL}/review`
 
@@ -22,6 +22,9 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
     const [isMyReview, setIsMyReview] = useState(false)
 
     function fatchReviews() {
+        if (oldBook) {
+            return
+        }
 
         api
             .get(`${API_URL}/${selectedBook.id}`)
@@ -112,12 +115,18 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
                         <div>
                             <VoteStars vote={selectedBook.rating} />
                         </div>
+                        {selectedBook.words && (
+                            <div>
+                                <span className="fs-5 fw-bold text">Parole chiave:</span> <br />{selectedBook.words}
+                            </div>
+                        )}
+
                         <div className="text">
                             <span className="fs-4 fw-bold ">Trama:</span> <br />
                             {selectedBook.synopsis}
                         </div>
                         <div className={`mt-3 d-flex ${isAdmin ? ("justify-content-between") : ("jusify-content-end")}`}>
-                            {isAdmin && !displayMontBook ? (
+                            {isAdmin && !oldBook && !displayMontBook ? (
                                 <button
                                     className="btn btn-primary"
                                     onClick={() => {
@@ -127,7 +136,7 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
                             ) : isAdmin && displayMontBook ? (<button
                                 className="btn btn-primary"
                                 onClick={() => setDisplayMonthBook(false)}>Chiudi</button>) : null}
-                            {userReview === null && !displayForm && (
+                            {userReview === null && !displayForm && !oldBook && (
                                 <button
                                     className="btn btn-warning"
                                     onClick={() => {
@@ -163,71 +172,79 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
                             topBook={topBook} />}
                         {allReviews && !displayForm && !displayMontBook &&
                             <>
-
-                                <div className="mt-3 mb-3 text">
-                                    <h5>Recensioni:</h5>
-                                </div>
-
-                                <div className="border ps-3 pe-3 pb-3 review-scroll mb-4 rounded-4">
-                                    {userReview && (
-                                        <div className="mt-2 mb-3 text">
-                                            <span className="fs-5 fw-bold">{userReview.user.name} {userReview.user.surname}</span>
-                                            <div >{userReview.review}</div>
-                                            <div className="d-flex justify-content-between align-items-center">
-                                                <div>
-                                                    <VoteStars vote={userReview.rating} />
-                                                </div>
-                                                <div className="d-flex">
-                                                    <div className="ms-1 me-1">
-                                                        <button
-                                                            className="btn btn-sm btn-outline-secondary"
-                                                            onClick={() => setDisplayForm(true)}>
-                                                            <i className="bi bi-pencil"></i>
-                                                        </button>
-                                                    </div>
-                                                    <div className="ms-1 me-1">
-                                                        <button
-                                                            className="btn btn-sm btn-outline-danger"
-                                                            onClick={() => {
-                                                                setShowDelete(true)
-                                                                setRevId(userReview.id)
-                                                                setIsMyReview(true)
-                                                            }}>
-                                                            <i className="bi bi-trash"></i>
-                                                        </button>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-
+                                {
+                                    !oldBook && (
+                                        <div className="mt-3 mb-3 text">
+                                            <h5>Recensioni:</h5>
                                         </div>
-                                    )}
-                                    {allReviews.map((rev) => (
-                                        <div className="mt-2 mb-3 text" key={rev.id}>
-                                            <span className="fs-5 fw-bold">{rev.user.name} {rev.user.surname}</span>
-                                            <div>{rev.review}</div>
-                                            <div className="d-flex justify-content-between align-items-center">
-                                                <VoteStars vote={rev.rating} />
-                                                {isAdmin && (
-                                                    <div className="ms-1 me-1">
-                                                        <button
-                                                            className="btn btn-sm btn-outline-danger"
-                                                            onClick={() => {
-                                                                setShowDelete(true)
-                                                                setRevId(rev.id)
-                                                                setIsMyReview(false)
-                                                            }}>
-                                                            <i className="bi bi-trash"></i>
-                                                        </button>
+                                    )
+                                }
+
+                                {
+                                    (userReview || allReviews?.length > 0) && (
+                                        <div className="border ps-3 pe-3 pb-3 review-scroll mb-4 rounded-4">
+                                            {userReview && (
+                                                <div className="mt-2 mb-3 text">
+                                                    <span className="fs-5 fw-bold">{userReview.user.name} {userReview.user.surname}</span>
+                                                    <div >{userReview.review}</div>
+                                                    <div className="d-flex justify-content-between align-items-center">
+                                                        <div>
+                                                            <VoteStars vote={userReview.rating} />
+                                                        </div>
+                                                        <div className="d-flex">
+                                                            <div className="ms-1 me-1">
+                                                                <button
+                                                                    className="btn btn-sm btn-outline-secondary"
+                                                                    onClick={() => setDisplayForm(true)}>
+                                                                    <i className="bi bi-pencil"></i>
+                                                                </button>
+                                                            </div>
+                                                            <div className="ms-1 me-1">
+                                                                <button
+                                                                    className="btn btn-sm btn-outline-danger"
+                                                                    onClick={() => {
+                                                                        setShowDelete(true)
+                                                                        setRevId(userReview.id)
+                                                                        setIsMyReview(true)
+                                                                    }}>
+                                                                    <i className="bi bi-trash"></i>
+                                                                </button>
+                                                            </div>
+
+                                                        </div>
                                                     </div>
-                                                )}
-                                            </div>
 
+                                                </div>
+                                            )}
+                                            {allReviews.map((rev) => (
+                                                <div className="mt-2 mb-3 text" key={rev.id}>
+                                                    <span className="fs-5 fw-bold">{rev.user.name} {rev.user.surname}</span>
+                                                    <div>{rev.review}</div>
+                                                    <div className="d-flex justify-content-between align-items-center">
+                                                        <VoteStars vote={rev.rating} />
+                                                        {isAdmin && (
+                                                            <div className="ms-1 me-1">
+                                                                <button
+                                                                    className="btn btn-sm btn-outline-danger"
+                                                                    onClick={() => {
+                                                                        setShowDelete(true)
+                                                                        setRevId(rev.id)
+                                                                        setIsMyReview(false)
+                                                                    }}>
+                                                                    <i className="bi bi-trash"></i>
+                                                                </button>
+                                                            </div>
+                                                        )}
+                                                    </div>
+
+                                                </div>
+
+
+                                            ))}
                                         </div>
+                                    )
+                                }
 
-
-                                    ))}
-                                </div>
                             </>
 
                         }

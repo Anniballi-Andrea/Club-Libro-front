@@ -211,10 +211,26 @@ header {
   background: rgba(255, 255, 255, 0.4);
 }
 
+.book-nav {
+  :hover {
+    color: black !important;
+  }
+}
 
 
+@media(min-width:991px) {
+  .book-nav {
+    max-width: 9rem !important;
+    font-size: 1.2rem;
+  }
+}
 
 @media (max-width: 991px) {
+  .book-nav {
+    max-width: 9rem !important;
+    font-size: 1.2rem;
+  }
+
   .book-card {
     max-height: calc(100vh - 40px);
     overflow-y: auto;
@@ -271,6 +287,11 @@ header {
 }
 
 @media (max-width: 320px) {
+  .book-nav {
+    max-width: 8rem !important;
+    font-size: 0.95rem !important;
+  }
+
   .stars {
     font-size: 24px;
   }
@@ -300,6 +321,11 @@ header {
 }
 
 @media (max-width: 260px) {
+  .book-nav {
+    min-width: 12rem !important;
+    font-size: 0.8rem !important;
+  }
+
   .avatar-selection-out {
     width: 48px;
     height: 48px;
