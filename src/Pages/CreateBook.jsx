@@ -18,6 +18,7 @@ export default function CreateBook() {
     const [synopsis, setSynopsis] = useState("")
     const [image, setImage] = useState(null)
     const [loading, setLoading] = useState(false)
+    const [words, setWords] = useState("")
 
     const isUpdate = Boolean(id)
 
@@ -35,6 +36,7 @@ export default function CreateBook() {
                 setAuthor(book.author)
                 setGenre(book.genre)
                 setSynopsis(book.synopsis)
+                setWords(book.words)
             })
             .catch((err) => {
                 console.error(err)
@@ -53,6 +55,7 @@ export default function CreateBook() {
             author: author,
             genre: genre,
             synopsis: synopsis,
+            words: words
         }
 
         const formData = new FormData()
@@ -91,6 +94,7 @@ export default function CreateBook() {
                     setAuthor("")
                     setGenre("")
                     setSynopsis("")
+                    setWords("")
                     setImage(null)
                     navigate("/lista-libri")
                 })
@@ -173,6 +177,28 @@ export default function CreateBook() {
                                     value={genre}
                                     onChange={(event) =>
                                         setGenre(event.target.value)
+                                    }
+                                    required
+                                />
+                            </div>
+                        </div>
+                        <div className="col-12 col-md-6 ">
+
+                            <div className="mb-3">
+                                <label
+                                    htmlFor="words"
+                                    className="form-label"
+                                >
+                                    Parole chiave
+                                </label>
+
+                                <input
+                                    id="words"
+                                    type="text"
+                                    className="form-control"
+                                    value={words}
+                                    onChange={(event) =>
+                                        setWords(event.target.value)
                                     }
                                     required
                                 />

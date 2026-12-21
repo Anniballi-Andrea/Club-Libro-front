@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom"
+import { Link, NavLink, useNavigate } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
 import { useState } from "react"
 import api from "../api/axiosConfig"
@@ -46,7 +46,7 @@ export default function Libreries() {
             .get(`${API_URL}/getAll`, {
                 params: {
                     page: currentPage,
-                    size: 20,
+                    size: 8,
                     search: searchValue
 
                 }
@@ -85,6 +85,10 @@ export default function Libreries() {
     return (
         <div className="container ">
             <div className={`row bg-light radius-6 p-4 mt-4 ${selectedBook ? "opacity-50" : ""}`}>
+                <div className="row align-items-center justify-content-start text">
+                    <div className=" col-6 col-md-3 col-lg-2 book-nav"> <NavLink className="text-body-secondary " to={"/lista-libri-vecchi"}>Libri vecchi</NavLink></div>
+                    <div className=" col-6 col-md-3 col-lg-2 book-nav text-Start"> <NavLink className="text-body-secondary" to={"/lista-libri-proposti"}>Libri proposti</NavLink></div>
+                </div>
                 <div className="col-12 d-flex justify-content-between bg-light radius-6 p-4 ">
                     <div className="title fs-1">
                         <span>Lista libri</span>

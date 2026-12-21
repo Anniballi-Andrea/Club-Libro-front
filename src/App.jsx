@@ -10,6 +10,8 @@ import AboutUs from "./Pages/AboutUs"
 import UsersPage from "./Pages/UsersPage"
 import ProfilePage from "./Pages/ProfilePage"
 import NotFound from "./Pages/NotFound"
+import OldBooks from "./Pages/OldBooks"
+import CreateOldBook from "./Pages/CreateOldBook"
 
 
 
@@ -34,8 +36,13 @@ function AppRutes() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegistrationPage />} />
         <Route path="/lista-libri" element={<Libreries />} />
+        <Route path="/lista-libri-vecchi" element={<OldBooks />} />
+        <Route path="/lista-libri-scartati" element={<OldBooks />} />
+        <Route path="/lista-libri-proposti" element={<OldBooks />} />
         <Route path="/aggiungi-libro" element={<CreateBook />} />
+        <Route path="/aggiungi-vecchio-libro" element={<CreateOldBook />} />
         <Route path="/modifica-libro/:id" element={<CreateBook />} />
+        <Route path="/modifica-vecchio-libro/:id" element={<CreateOldBook />} />
         <Route path="/about-us" element={<AboutUs />} />
         {isAdmin && (
           <Route path="/lista-utenti" element={<UsersPage />} />
