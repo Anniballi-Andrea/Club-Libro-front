@@ -20,6 +20,7 @@ export default function CreateOldBook() {
     const [words, setWords] = useState("")
     const [image, setImage] = useState(null)
     const [loading, setLoading] = useState(false)
+    const [readingDate, setReadingDate] = useState("")
 
     const isUpdate = Boolean(id)
 
@@ -38,6 +39,7 @@ export default function CreateOldBook() {
                 setRating(book.rating)
                 setSynopsis(book.synopsis)
                 setWords(book.words)
+                setReadingDate(book.readingDate)
             })
             .catch((err) => {
                 console.error(err)
@@ -57,7 +59,8 @@ export default function CreateOldBook() {
             genre: genre,
             rating: rating,
             synopsis: synopsis,
-            words: words
+            words: words,
+            readingDate: readingDate
         }
 
         const formData = new FormData()
@@ -96,6 +99,8 @@ export default function CreateOldBook() {
                     setAuthor("")
                     setGenre("")
                     setSynopsis("")
+                    setWords("")
+                    setReadingDate("")
                     setImage(null)
                     navigate("/lista-libri-vecchi")
                 })
@@ -183,28 +188,30 @@ export default function CreateOldBook() {
                                 />
                             </div>
                         </div>
-                        <div className="col-12 col-md-6 ">
+
+                        <div className="col-12 col-md-4 ">
 
                             <div className="mb-3">
                                 <label
-                                    htmlFor="words"
+                                    htmlFor="readingDate"
                                     className="form-label"
                                 >
-                                    Parole chiave
+                                    Mese e anno di lettura
                                 </label>
 
                                 <input
-                                    id="words"
-                                    type="text"
+                                    id="readingDate"
+                                    type="month"
                                     className="form-control"
-                                    value={words}
+                                    value={readingDate}
                                     onChange={(event) =>
-                                        setWords(event.target.value)
+                                        setReadingDate(event.target.value)
                                     }
                                     required
                                 />
                             </div>
                         </div>
+
                         <div className="col-12 col-md-6 col-lg-4">
 
                             <div className="mb-3">
@@ -251,6 +258,29 @@ export default function CreateOldBook() {
 
                             </div>
 
+
+                        </div>
+                        <div className="col-12 col-md-6 ">
+
+                            <div className="mb-3">
+                                <label
+                                    htmlFor="words"
+                                    className="form-label"
+                                >
+                                    Parole chiave
+                                </label>
+
+                                <input
+                                    id="words"
+                                    type="text"
+                                    className="form-control"
+                                    value={words}
+                                    onChange={(event) =>
+                                        setWords(event.target.value)
+                                    }
+                                    required
+                                />
+                            </div>
                         </div>
                         <div className="col-12 mb-3">
                             <h5>Sinossi</h5>

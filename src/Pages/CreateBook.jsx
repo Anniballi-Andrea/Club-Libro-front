@@ -19,6 +19,7 @@ export default function CreateBook() {
     const [image, setImage] = useState(null)
     const [loading, setLoading] = useState(false)
     const [words, setWords] = useState("")
+    const [readingDate, setReadingDate] = useState("")
 
     const isUpdate = Boolean(id)
 
@@ -37,6 +38,7 @@ export default function CreateBook() {
                 setGenre(book.genre)
                 setSynopsis(book.synopsis)
                 setWords(book.words)
+                setReadingDate(book.readingDate)
             })
             .catch((err) => {
                 console.error(err)
@@ -55,7 +57,8 @@ export default function CreateBook() {
             author: author,
             genre: genre,
             synopsis: synopsis,
-            words: words
+            words: words,
+            readingDate: readingDate
         }
 
         const formData = new FormData()
@@ -95,6 +98,7 @@ export default function CreateBook() {
                     setGenre("")
                     setSynopsis("")
                     setWords("")
+                    setReadingDate("")
                     setImage(null)
                     navigate("/lista-libri")
                 })
@@ -199,6 +203,28 @@ export default function CreateBook() {
                                     value={words}
                                     onChange={(event) =>
                                         setWords(event.target.value)
+                                    }
+                                    required
+                                />
+                            </div>
+                        </div>
+                        <div className="col-12 col-md-6 ">
+
+                            <div className="mb-3">
+                                <label
+                                    htmlFor="readingDate"
+                                    className="form-label"
+                                >
+                                    Mese e anno di lettura
+                                </label>
+
+                                <input
+                                    id="readingDate"
+                                    type="month"
+                                    className="form-control"
+                                    value={readingDate}
+                                    onChange={(event) =>
+                                        setReadingDate(event.target.value)
                                     }
                                     required
                                 />

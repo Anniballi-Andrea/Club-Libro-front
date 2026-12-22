@@ -125,6 +125,10 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
                             <span className="fs-4 fw-bold ">Trama:</span> <br />
                             {selectedBook.synopsis}
                         </div>
+                        <div className="">
+                            <span className="fs-4 fw-bold text">Data:</span> <br />
+                            {selectedBook.readingDate}
+                        </div>
                         <div className={`mt-3 d-flex ${isAdmin ? ("justify-content-between") : ("jusify-content-end")}`}>
                             {isAdmin && !oldBook && !displayMontBook ? (
                                 <button

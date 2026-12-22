@@ -12,6 +12,7 @@ import ProfilePage from "./Pages/ProfilePage"
 import NotFound from "./Pages/NotFound"
 import OldBooks from "./Pages/OldBooks"
 import CreateOldBook from "./Pages/CreateOldBook"
+import ProposedBookPage from "./Pages/ProposedBookPage"
 
 
 
@@ -38,7 +39,7 @@ function AppRutes() {
         <Route path="/lista-libri" element={<Libreries />} />
         <Route path="/lista-libri-vecchi" element={<OldBooks />} />
         <Route path="/lista-libri-scartati" element={<OldBooks />} />
-        <Route path="/lista-libri-proposti" element={<OldBooks />} />
+        <Route path="/lista-libri-proposti" element={<ProposedBookPage />} />
         <Route path="/aggiungi-libro" element={<CreateBook />} />
         <Route path="/aggiungi-vecchio-libro" element={<CreateOldBook />} />
         <Route path="/modifica-libro/:id" element={<CreateBook />} />

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import api from "../api/axiosConfig";
 
 export default function LoginPage() {
 
@@ -14,54 +15,37 @@ export default function LoginPage() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
-    const handleSubmit = async (event) => {
+    const handleSubmit = (event) => {
 
         event.preventDefault();
 
         setError("");
         setLoading(true);
+        api
+            .post(API_URL, {
+                username,
+                password
+            },
+            )
+            .then((res) => {
+                const data = res.data
+                login(data)
+                navigate("/")
+            })
+            .catch((err) => {
+                console.log("Errore login:", err);
+                if (err.response) {
+                    setError(err.response.data)
 
-        try {
-
-            const response = await fetch(
-                API_URL,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        username,
-                        password
-                    })
+                } else {
+                    setError("Errore durante il login")
                 }
-            );
+            })
+            .finally(() => {
+                setLoading(false)
 
-            const responseText = await response.text();
-
-            if (!response.ok) {
-                throw new Error(
-                    `Login fallito: HTTP ${response.status}`
-                );
-            }
-
-            const data = JSON.parse(responseText);
-
-            login(data);
-
-            navigate("/");
-
-        } catch (error) {
-
-            console.error("Errore login:", error);
-
-            setError(error.message);
-
-        } finally {
-
-            setLoading(false);
-        }
-    };
+            })
+    }
 
     return (
         <div className="container  vh-100">
