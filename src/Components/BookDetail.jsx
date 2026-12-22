@@ -125,9 +125,17 @@ export default function BookDetail({ selectedBook, setSelectedBook, reload, topB
                             <span className="fs-4 fw-bold ">Trama:</span> <br />
                             {selectedBook.synopsis}
                         </div>
-                        <div className="">
-                            <span className="fs-4 fw-bold text">Data:</span> <br />
-                            {selectedBook.readingDate}
+                        <div>
+                            <span className="fs-4 fw-bold text">Data:</span>
+
+                            {selectedBook.readingDate && (
+                                ` ${new Date(`${selectedBook.readingDate}-01`)
+                                    .toLocaleDateString("it-IT", {
+                                        month: "long",
+                                        year: "numeric"
+                                    })
+                                    .replace(/^./, (letter) => letter.toUpperCase())}`
+                            )}
                         </div>
                         <div className={`mt-3 d-flex ${isAdmin ? ("justify-content-between") : ("jusify-content-end")}`}>
                             {isAdmin && !oldBook && !displayMontBook ? (

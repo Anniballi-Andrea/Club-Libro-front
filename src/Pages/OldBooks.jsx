@@ -71,6 +71,7 @@ export default function OldBooks() {
             })
 
     }
+
     function onSearch() {
         setCurrentPage(0)
     }

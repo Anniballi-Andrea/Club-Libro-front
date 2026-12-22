@@ -217,6 +217,30 @@ header {
   }
 }
 
+.proposed-book-card {
+
+  height: 12.5rem;
+  overflow-y: auto;
+
+
+}
+
+.proposed-book-title {
+  .title {
+    font-size: 2rem;
+  }
+
+  .text {
+    font-size: 1.2rem;
+  }
+}
+
+.proposed-book {
+  .text {
+    font-size: 1.1rem;
+  }
+}
+
 
 @media(min-width:991px) {
   .book-nav {
@@ -226,6 +250,12 @@ header {
 }
 
 @media (max-width: 991px) {
+  .proposed-book {
+    .text {
+      font-size: 1.3rem;
+    }
+  }
+
   .book-nav {
     max-width: 9rem !important;
     font-size: 1.2rem;
@@ -280,6 +310,22 @@ header {
 
 
 @media (max-width: 464px) {
+  .proposed-book {
+    .text {
+      font-size: 1.3rem;
+    }
+  }
+
+  .proposed-book-title {
+    .title {
+      font-size: 1.2;
+    }
+
+    .text {
+      font-size: 1rem;
+    }
+  }
+
   .loader-responsive {
     width: 450px !important;
 
@@ -287,6 +333,12 @@ header {
 }
 
 @media (max-width: 320px) {
+  .proposed-book {
+    .text {
+      font-size: 1.3rem;
+    }
+  }
+
   .book-nav {
     max-width: 8rem !important;
     font-size: 0.95rem !important;
