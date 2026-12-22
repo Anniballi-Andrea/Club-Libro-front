@@ -206,7 +206,7 @@ export default function Home() {
                             onClick={() => {
                                 setSelectedBook(el)
                             }}>
-                            <div className="card">
+                            <div className="card cursor-pointer">
                                 <div className="card-header">
                                     <img className="copertina" src={`${el.imgUrl}`} alt="" />
                                 </div>

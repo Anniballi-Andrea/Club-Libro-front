@@ -121,7 +121,9 @@ export default function OldBooks() {
                         />
                     </div>
                 </div>
-                {bookList && bookList.map((book) => (
+
+
+                {bookList && bookList.length > 0 ? bookList.map((book) => (
                     <div key={book.id} className="col-12 col-md-6 col-lg-3 mt-2 mb-2"
                     >
                         <div className="card  cursor-pointer"
@@ -173,7 +175,13 @@ export default function OldBooks() {
                         </div>
 
                     </div>
-                ))}
+                )) : (<div className="col-12 text-center text fs-4">
+                    <div>
+                        I libri antecedenti al sito verranno inseriti a breve
+                    </div>
+                    <div>Vi ringrazio per la pazienza</div>
+                </div>
+                )}
                 <Pagination currentPage={currentPage} totalPages={totalPages} setCurrentPage={setCurrentPage} />
             </div>
             {
